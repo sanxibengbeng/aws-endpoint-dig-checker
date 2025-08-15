@@ -1,0 +1,4 @@
+写一个shell脚本， dig下面的所有域名，确定是否直接输出A记录，用合适的内容替换*
+- sns.*.amazonaws.com、ssm.*.amazonaws.com、ssmmessages.*.amazonaws.com、monitoring.*.amazonaws.com、ec2messages.*.amazonaws.com、dynamodb.*.amazonaws.com、elasticache.*.amazonaws.com、elasticloadbalancing.*.amazonaws.com、wafv2.*.amazonaws.com、waf-regional.*.amazonaws.com、pi.*.amazonaws.com：这些区域性服务端点（如sns.us-east-1.amazonaws.com）通常直接解析为A记录（指向多个IP地址以实现高可用性），没有CNAME。
+- .queue.amazonaws.com：这可能是SQS的旧端点格式（如us-east-1.queue.amazonaws.com），它通常是CNAME指向sqs.us-east-1.amazonaws.com，然后是A记录。但现代SQS端点（sqs..amazonaws.com）是直接A记录。
+- .s3.amazonaws.com 和 .s3..amazonaws.com：这些S3端点（如s3.amazonaws.com或s3.us-east-1.amazonaws.com）是CNAME记录，指向如s3-r-w.us-east-1.amazonaws.com，然后是A记录。
